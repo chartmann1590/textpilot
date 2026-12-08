@@ -19,6 +19,7 @@
 package com.charles.messenger.feature.settings.about
 
 import android.view.View
+import com.charles.messenger.common.util.AdConsent
 import android.view.ViewGroup
 import com.jakewharton.rxbinding2.view.clicks
 import com.charles.messenger.BuildConfig
@@ -47,6 +48,13 @@ class AboutController : QkController<AboutView, Unit, AboutPresenter>(), AboutVi
         preferences = view.findViewById(R.id.preferences)
 
         version.summary = BuildConfig.VERSION_NAME
+
+        val adPrivacy = view.findViewById<PreferenceView>(R.id.adPrivacy)
+        val host = activity
+        if (host != null && AdConsent.isPrivacyOptionsRequired(host)) {
+            adPrivacy.visibility = View.VISIBLE
+        }
+        adPrivacy.setOnClickListener { activity?.let { AdConsent.showPrivacyOptions(it) } }
     }
 
     override fun onAttach(view: View) {
@@ -59,6 +67,7 @@ class AboutController : QkController<AboutView, Unit, AboutPresenter>(), AboutVi
     override fun preferenceClicks(): Observable<PreferenceView> = (0 until preferences.childCount)
             .map { index -> preferences.getChildAt(index) }
             .mapNotNull { view -> view as? PreferenceView }
+            .filter { preference -> preference.id != R.id.adPrivacy }
             .map { preference -> preference.clicks().map { preference } }
             .let { preferences -> Observable.merge(preferences) }
 

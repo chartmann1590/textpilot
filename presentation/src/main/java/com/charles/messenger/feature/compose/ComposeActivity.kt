@@ -94,6 +94,7 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     @Inject lateinit var interstitialAdManager: InterstitialAdManager
     @Inject lateinit var messageAdapter: MessagesAdapter
     @Inject lateinit var navigator: Navigator
+    @Inject lateinit var analyticsManager: com.charles.messenger.manager.AnalyticsManager
     @Inject lateinit var viewModelFactory: ViewModelProvider.Factory
 
     private lateinit var contentView: ViewGroup
@@ -162,7 +163,12 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     override val selectSuggestionIntent: Subject<String> = PublishSubject.create()
 
     private val suggestionsAdapter by lazy {
-        SuggestionChipsAdapter { suggestion ->
+        SuggestionChipsAdapter(
+            onChipReported = { _, reason ->
+                // Only the reason is sent, never message or suggestion text
+                analyticsManager.track("AI Suggestion Reported", "reason" to reason)
+            }
+        ) { suggestion ->
             selectSuggestionIntent.onNext(suggestion)
         }
     }
@@ -220,7 +226,6 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         viewModel.bindView(this)
 
         // Preload interstitial ad
-        interstitialAdManager.loadAd(this)
 
         contentView.layoutTransition = LayoutTransition().apply {
             disableTransitionType(LayoutTransition.CHANGING)
@@ -413,9 +418,6 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     override fun onPause() {
         super.onPause()
         activityVisibleIntent.onNext(false)
-
-        // Show interstitial ad when leaving the compose screen
-        interstitialAdManager.maybeShowAd(this)
     }
 
     override fun render(state: ComposeState) {

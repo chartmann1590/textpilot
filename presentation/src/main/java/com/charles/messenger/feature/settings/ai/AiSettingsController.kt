@@ -93,7 +93,16 @@ class AiSettingsController : QkController<AiSettingsView, AiSettingsState, AiSet
 
         aiAutoReplyToAll.setOnClickListener {
             val switch = aiAutoReplyToAll.widget?.findViewById<QkSwitch>(R.id.checkbox)
-            switch?.isChecked = !(switch?.isChecked ?: false)
+            if (switch?.isChecked == true) {
+                switch.isChecked = false
+            } else {
+                AlertDialog.Builder(activity)
+                    .setTitle(R.string.ai_auto_reply_disclosure_title)
+                    .setMessage(R.string.ai_auto_reply_disclosure_message)
+                    .setPositiveButton(R.string.disclosure_agree) { _, _ -> switch?.isChecked = true }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
         }
 
         aiSignatureEnabled.setOnClickListener {

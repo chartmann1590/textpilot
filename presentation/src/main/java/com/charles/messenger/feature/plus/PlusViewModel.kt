@@ -107,10 +107,6 @@ class PlusViewModel @Inject constructor(
                 .autoDisposable(view.scope())
                 .subscribe { billingManager.startTrial() }
 
-        view.donateIntent
-                .autoDisposable(view.scope())
-                .subscribe { navigator.showDonation() }
-
         view.themeClicks
                 .autoDisposable(view.scope())
                 .subscribe { navigator.showSettings() }

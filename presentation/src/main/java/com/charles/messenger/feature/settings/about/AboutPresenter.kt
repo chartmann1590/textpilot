@@ -45,6 +45,8 @@ class AboutPresenter @Inject constructor(
                         R.id.contact -> navigator.showSupport()
 
                         R.id.license -> navigator.showLicense()
+
+                        R.id.privacy -> navigator.showPrivacyPolicy()
                     }
                 }
     }

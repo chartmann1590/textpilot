@@ -19,56 +19,45 @@
 package com.charles.messenger.manager
 
 import android.content.Context
-import com.amplitude.api.Amplitude
-import com.amplitude.api.AmplitudeClient
-import com.amplitude.api.Identify
-import com.charles.messenger.data.BuildConfig
-import org.json.JSONArray
-import org.json.JSONObject
+import android.os.Bundle
+import com.google.firebase.analytics.FirebaseAnalytics
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Google Play build analytics, sent to Firebase Analytics (disclosed in the privacy policy).
+ * Event properties are short labels only; message text, numbers and contacts are never logged.
+ */
 @Singleton
 class AnalyticsManagerImpl @Inject constructor(context: Context) : AnalyticsManager {
 
-    private val amplitude: AmplitudeClient = Amplitude.getInstance().initialize(context, BuildConfig.AMPLITUDE_API_KEY)
-
-    init {
-        amplitude.trackSessionEvents(true)
-    }
+    private val firebase = FirebaseAnalytics.getInstance(context)
 
     override fun track(event: String, vararg properties: Pair<String, Any>) {
-        val propertiesJson = JSONObject(properties
-                .associateBy { pair -> pair.first }
-                .mapValues { pair -> pair.value.second })
-                .also { Timber.v("$event: $it") }
-
-        amplitude.logEvent(event, propertiesJson)
+        val bundle = Bundle()
+        properties.forEach { (key, value) ->
+            val name = sanitize(key)
+            when (value) {
+                is Int -> bundle.putLong(name, value.toLong())
+                is Long -> bundle.putLong(name, value)
+                is Float -> bundle.putDouble(name, value.toDouble())
+                is Double -> bundle.putDouble(name, value)
+                else -> bundle.putString(name, value.toString().take(100))
+            }
+        }
+        Timber.v("$event: $bundle")
+        firebase.logEvent(sanitize(event), bundle)
     }
 
     override fun setUserProperty(key: String, value: Any) {
         Timber.v("$key: $value")
-
-        // Set the value in Amplitude
-        val identify = Identify()
-        when (value) {
-            is Boolean -> identify.set(key, value)
-            is BooleanArray -> identify.set(key, value)
-            is Double -> identify.set(key, value)
-            is DoubleArray -> identify.set(key, value)
-            is Float -> identify.set(key, value)
-            is FloatArray -> identify.set(key, value)
-            is Int -> identify.set(key, value)
-            is IntArray -> identify.set(key, value)
-            is Long -> identify.set(key, value)
-            is LongArray -> identify.set(key, value)
-            is String -> identify.set(key, value)
-            is JSONArray -> identify.set(key, value)
-            is JSONObject -> identify.set(key, value)
-            else -> Timber.e("Value of type ${value::class.java} not supported")
-        }
-        amplitude.identify(identify)
+        firebase.setUserProperty(sanitize(key).take(24), value.toString().take(36))
     }
 
+    private fun sanitize(name: String): String {
+        val cleaned = name.replace(Regex("[^A-Za-z0-9_]"), "_").replace(Regex("_+"), "_").trim('_')
+        val safe = if (cleaned.isNotEmpty() && cleaned[0].isLetter()) cleaned else "e_$cleaned"
+        return safe.take(40)
+    }
 }

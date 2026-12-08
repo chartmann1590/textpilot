@@ -155,7 +155,12 @@ class Navigator @Inject constructor(
     }
 
     fun showDeveloper() {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.buymeacoffee.com/charleshartmann"))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/chartmann1590"))
+        startActivityExternal(intent)
+    }
+
+    fun showPrivacyPolicy() {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://chartmann1590.github.io/textpilot/privacy-policy.html"))
         startActivityExternal(intent)
     }
 
@@ -191,13 +196,8 @@ class Navigator @Inject constructor(
         startActivityExternal(intent)
     }
 
-    fun showDonation() {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.buymeacoffee.com/charleshartmann"))
-        startActivityExternal(intent)
-    }
-
     fun showRating() {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.charles.messenger"))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.charles.messenger.v2"))
                 .addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
                         or Intent.FLAG_ACTIVITY_NEW_DOCUMENT
                         or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
@@ -205,7 +205,7 @@ class Navigator @Inject constructor(
         try {
             startActivityExternal(intent)
         } catch (e: ActivityNotFoundException) {
-            val url = "http://play.google.com/store/apps/details?id=com.charles.messenger"
+            val url = "https://play.google.com/store/apps/details?id=com.charles.messenger.v2"
             startActivityExternal(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         }
     }
@@ -276,7 +276,7 @@ class Navigator @Inject constructor(
         analyticsManager.track("Clicked Invite")
         Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
-                .putExtra(Intent.EXTRA_TEXT, "http://play.google.com/store/apps/details?id=com.charles.messenger")
+                .putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=com.charles.messenger.v2")
                 .let { Intent.createChooser(it, null) }
                 .let(::startActivityExternal)
     }

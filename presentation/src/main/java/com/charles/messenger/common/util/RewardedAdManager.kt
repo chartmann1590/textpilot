@@ -42,6 +42,11 @@ class RewardedAdManager @Inject constructor(
             adLoadedSubject.onNext(false)
             return
         }
+        if (!AdConsent.canRequestAds(activity)) {
+            Timber.d("Ad consent not given, skipping rewarded ad load")
+            adLoadedSubject.onNext(false)
+            return
+        }
         if (rewardedAd != null || isLoading) {
             Timber.d("Skipping rewarded ad load - already loaded or loading")
             adLoadedSubject.onNext(rewardedAd != null)

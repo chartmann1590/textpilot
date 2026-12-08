@@ -43,7 +43,7 @@
   <div class="page-hero">
     <div class="container">
       <h1>Privacy Policy</h1>
-      <p>Last updated: January 2025</p>
+      <p>Last updated: December 8, 2026</p>
     </div>
   </div>
 
@@ -51,146 +51,111 @@
 
     <div class="highlight-box">
       <p>
-        <strong>Summary:</strong> TextPilot AI Messaging stores all your data locally on your device.
-        We do not collect, transmit, or sell your personal information.
-        The NoAnalytics build contains zero tracking or analytics.
-        You are in complete control of your data.
+        <strong>Summary:</strong> Your messages and contacts stay on your phone. They are only sent
+        somewhere else if you turn on a feature that needs it (an Ollama AI server, Web Sync, or a bug
+        report you write), and only to the place that feature names. The Google Play version shows ads
+        from Google AdMob and uses Google Firebase for analytics and crash reports. We never sell data.
       </p>
     </div>
 
-    <h2>Introduction</h2>
+    <h2>Who we are</h2>
     <p>
-      TextPilot AI Messaging ("we", "our", or "the app") is an open source SMS and MMS messaging
-      application for Android. We are committed to protecting your privacy. This Privacy Policy
-      explains how TextPilot AI Messaging handles your data.
+      TextPilot AI Messaging (package com.charles.messenger.v2) is an open source SMS and MMS app for
+      Android made by Charles Hartmann, based on QKSMS. This policy covers the Google Play version
+      and the versions on GitHub.
     </p>
 
-    <h2>What We Do Not Collect</h2>
-    <p>TextPilot AI Messaging does <strong>not</strong> collect, transmit, or share any of the following:</p>
+    <h2>Data that stays on your phone</h2>
     <ul>
-      <li>Your text messages (SMS/MMS)</li>
-      <li>Your contacts</li>
-      <li>Your phone number</li>
-      <li>Your location</li>
-      <li>Any personal information</li>
-      <li>Usage analytics (in the NoAnalytics variant)</li>
+      <li><strong>Messages and attachments:</strong> read from and saved to Android's SMS database and the app's own database, to show and send your texts.</li>
+      <li><strong>Contacts:</strong> names, numbers and photos are read to label conversations. They are not uploaded unless you turn on Web Sync.</li>
+      <li><strong>Phone state:</strong> used only to pick the right SIM on dual-SIM phones.</li>
+      <li><strong>Settings, backups and AI models:</strong> stored on your device. Backups are files you choose where to save.</li>
+      <li><strong>Trial check:</strong> a hashed device identifier is kept on the device to manage the Messenger+ free trial.</li>
     </ul>
 
-    <h2>Local Data Storage</h2>
-    <p>All your data remains on your device:</p>
-    <ul>
-      <li><strong>Messages:</strong> Stored locally using Android's SMS database and Realm database</li>
-      <li><strong>Contacts:</strong> Accessed from your device's contact list but never transmitted</li>
-      <li><strong>Settings &amp; Preferences:</strong> Stored locally on your device</li>
-      <li><strong>Backups:</strong> Created and stored locally on your device (if you use the backup feature)</li>
-      <li><strong>Trial Usage:</strong> A hashed device identifier is stored locally to manage the Messenger+ 7-day free trial across reinstalls — never transmitted to external servers</li>
-    </ul>
-
-    <h2>Analytics Variants</h2>
-    <p>TextPilot AI Messaging is available in two variants:</p>
-
-    <h3>NoAnalytics Variant (F-Droid / GitHub)</h3>
+    <h2>Advertising (Google AdMob, Play version)</h2>
     <p>
-      No analytics, tracking, or third-party services. Complete privacy. This is the recommended
-      variant for privacy-focused users and is available directly from
-      <a href="https://github.com/chartmann1590/textpilot/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+      The Play version shows banner, in-list and optional rewarded ads from Google AdMob unless you
+      buy the ad-free upgrade. To serve and measure ads, Google may collect your advertising ID, IP
+      address, approximate location from your IP address, device information and how you interact
+      with ads. Where the law requires it, you are asked for consent first, and you can change your
+      choice in Settings, About, "Ad privacy choices". Ads never receive your messages or contacts.
+      See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from apps that use its services</a>.
     </p>
 
-    <h3>WithAnalytics Variant (Google Play)</h3>
-    <p>The Google Play variant may include:</p>
-    <ul>
-      <li>Firebase Analytics for app usage statistics</li>
-      <li>Firebase Crashlytics for crash reporting</li>
-      <li>Firebase Performance Monitoring</li>
-      <li>Amplitude for usage analytics</li>
-      <li>Google Play Billing for in-app purchases</li>
-    </ul>
+    <h2>Analytics and crash reports (Google Firebase, Play version)</h2>
     <p>
-      If you use the WithAnalytics variant, Google's privacy policies apply to data collected by
-      these services. Review
-      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+      The Play version uses Firebase Analytics, Crashlytics and Performance Monitoring. They collect
+      app usage events (for example which screens are used, or that an AI suggestion was reported,
+      with only the reason), crash logs, performance data, device model, Android version and app
+      instance identifiers. They never include message text, phone numbers or contacts. Purchases
+      go through Google Play Billing; we receive only whether the upgrade was bought.
+    </p>
+
+    <h2>AI features</h2>
+    <ul>
+      <li><strong>On-device AI:</strong> if you choose an on-device model, the app downloads the model file from Hugging Face (huggingface.co), which sees your IP address. After that, replies are written entirely on your phone.</li>
+      <li><strong>Ollama server:</strong> if you choose Ollama, the recent messages of the conversation you ask for help with are sent to the Ollama server address you enter, so it can write suggestions. Only use a server you run or trust.</li>
+      <li><strong>AI auto-reply</strong> (off by default): when you turn it on, after a separate notice, the app writes and sends a reply as you to new one-to-one texts from phone numbers, using the AI you chose. Every auto-reply ends with an AI signature. Group chats and short codes are never auto-replied to.</li>
+      <li><strong>Reporting:</strong> long-press any AI suggestion to report it. The suggestion is removed and only the reason you chose is sent to our Firebase Analytics.</li>
+    </ul>
+
+    <h2>Web Sync (off by default)</h2>
+    <p>
+      If you turn on Web Sync, after a separate notice, the app uploads your messages, attachments,
+      contact names and numbers and your device's Android ID to the Web Sync server address you enter,
+      and lets that server send texts from your phone. We do not run a Web Sync server and never
+      receive this data. Only use a server you run or trust, and use HTTPS.
+    </p>
+
+    <h2>Bug reports and feedback</h2>
+    <p>
+      If you send a bug report or feedback from the app, what you write, any screenshots you attach and
+      basic device details (model, Android version, app version, free storage) are sent through our
+      Cloudflare relay and published as a public issue on GitHub. Do not include private information.
+      The app also reads the public release notes from GitHub to show what is new.
     </p>
 
     <h2>Permissions</h2>
-    <p>TextPilot AI Messaging requires the following permissions:</p>
     <ul>
-      <li><strong>SMS/MMS:</strong> To send, receive, and read your messages</li>
-      <li><strong>Contacts:</strong> To display contact names and photos in conversations</li>
-      <li><strong>Phone:</strong> For dual SIM support and call functionality</li>
-      <li><strong>Storage:</strong> For saving media attachments and creating backups</li>
-      <li><strong>Notifications:</strong> To alert you of new messages</li>
-      <li><strong>Internet:</strong> For MMS messaging and optional AI Smart Reply / Web Sync features</li>
+      <li><strong>SMS and MMS:</strong> to be your default messaging app: read, send, receive and store texts.</li>
+      <li><strong>Contacts:</strong> to show names and photos.</li>
+      <li><strong>Phone:</strong> for dual-SIM support and swipe-to-call.</li>
+      <li><strong>Notifications, vibrate, run at startup:</strong> to alert you to new messages and keep scheduled messages working.</li>
+      <li><strong>Foreground service (data sync):</strong> to restore a backup you start, with a visible notification.</li>
+      <li><strong>Internet:</strong> for MMS, ads, analytics, AI model downloads and the optional features above.</li>
     </ul>
 
-    <h2>AI Smart Reply Feature</h2>
-    <p>If you enable the AI Smart Reply or Auto-Reply features:</p>
-    <ul>
-      <li>Your messages are sent <strong>only</strong> to your own locally-hosted Ollama server</li>
-      <li>The Ollama server runs on your own hardware (e.g., your computer or local network)</li>
-      <li><strong>No data is sent to external AI services or cloud providers</strong></li>
-      <li>You configure the Ollama API URL yourself (typically your local network IP)</li>
-      <li>You control where your data goes — it never leaves your network</li>
-      <li>No third-party AI services (OpenAI, Google, Anthropic, etc.) are involved</li>
-    </ul>
+    <h2>Sharing and selling</h2>
+    <p>We do not sell personal data. Data is shared only with the services named above, for the purposes named above.</p>
 
-    <h2>Web SMS Sync Feature</h2>
-    <p>If you enable the optional Web Sync feature:</p>
-    <ul>
-      <li>Messages are synced to <strong>your own self-hosted server</strong> only</li>
-      <li>You deploy and control the server (Docker Compose) on your own hardware or VPS</li>
-      <li>No messages are sent to any TextPilot-operated servers</li>
-      <li>You are responsible for securing your own server and network</li>
-      <li>Credentials and data are stored in your own PostgreSQL database</li>
-    </ul>
-
-    <h2>Third-Party Services</h2>
-    <p>TextPilot AI Messaging may integrate with:</p>
-    <ul>
-      <li><strong>Your mobile carrier:</strong> For sending SMS/MMS (standard carrier policies apply)</li>
-      <li><strong>Optional blocking apps:</strong> Call Blocker, Call Control, Should I Answer (their privacy policies apply)</li>
-      <li><strong>Your Ollama server:</strong> If you enable AI Smart Reply (self-hosted, you control the data)</li>
-      <li><strong>Your web server:</strong> If you enable Web Sync (self-hosted, you control the data)</li>
-      <li><strong>Google Play Services:</strong> Only in the WithAnalytics variant</li>
-    </ul>
-
-    <h2>Data Security</h2>
-    <ul>
-      <li>All message data is stored locally on your device</li>
-      <li>We do not operate servers that store your data</li>
-      <li>Your device's security measures protect your messages</li>
-      <li>Web Sync servers you host should be secured with HTTPS and strong passwords</li>
-    </ul>
-
-    <h2>Children's Privacy</h2>
+    <h2>Security and retention</h2>
     <p>
-      TextPilot AI Messaging does not knowingly collect any personal information from children under 13.
+      Data sent to Google, Hugging Face and our feedback relay is encrypted in transit. Firebase
+      Analytics data is kept for up to 14 months and Crashlytics reports for up to 90 days; AdMob
+      data is kept under Google's policies. Public GitHub issues stay until deleted. Data on your
+      phone stays until you delete it or uninstall the app.
     </p>
 
-    <h2>Changes to This Policy</h2>
+    <h2>Deleting your data</h2>
     <p>
-      We may update this Privacy Policy from time to time. Changes will be reflected in the
-      source code repository with an updated "Last Updated" date. The latest version is always
-      available at
-      <a href="https://github.com/chartmann1590/textpilot/blob/master/PRIVACY_POLICY.md" target="_blank" rel="noopener noreferrer">
-        github.com/chartmann1590/textpilot
-      </a>.
+      Uninstall the app to remove everything stored on your phone. Turn off Web Sync and delete the
+      data on your own server. To ask us to delete analytics or crash data, or a GitHub issue you
+      created, email us at the address below.
     </p>
 
-    <h2>Open Source</h2>
-    <p>
-      TextPilot AI Messaging is open source software licensed under GPLv3. You can review the
-      complete source code — including all data handling — at
-      <a href="https://github.com/chartmann1590/textpilot" target="_blank" rel="noopener noreferrer">
-        github.com/chartmann1590/textpilot
-      </a>.
-    </p>
+    <h2>Children</h2>
+    <p>The app is not directed to children under 13.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>Changes will appear on this page with a new date.</p>
 
     <h2>Contact</h2>
-    <p>If you have questions about this Privacy Policy, please contact:</p>
     <ul>
       <li><strong>Developer:</strong> Charles Hartmann</li>
       <li><strong>Email:</strong> tickets@portfolio-8ul8id.p.tawk.email</li>
-      <li><strong>GitHub Issues:</strong> <a href="https://github.com/chartmann1590/textpilot/issues" target="_blank" rel="noopener noreferrer">github.com/chartmann1590/textpilot/issues</a></li>
+      <li><strong>Source code:</strong> <a href="https://github.com/chartmann1590/textpilot" target="_blank" rel="noopener noreferrer">github.com/chartmann1590/textpilot</a></li>
     </ul>
 
   </main>

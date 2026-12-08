@@ -76,6 +76,10 @@ class NativeAdController(
         onFailed: (() -> Unit)? = null
     ) {
         if (loading) return
+        if (!AdConsent.canRequestAds(activity)) {
+            onFailed?.invoke()
+            return
+        }
 
         val configuredAdUnitId = activity.getString(R.string.admob_native_advanced_id)
         val adUnitId = configuredAdUnitId.ifBlank { TEST_NATIVE_AD_UNIT_ID }

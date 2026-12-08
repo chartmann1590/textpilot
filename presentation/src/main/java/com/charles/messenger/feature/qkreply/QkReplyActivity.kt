@@ -56,6 +56,7 @@ class QkReplyActivity : QkThemedActivity(), QkReplyView {
     @Inject lateinit var adapter: MessagesAdapter
     @Inject lateinit var interstitialAdManager: InterstitialAdManager
     @Inject lateinit var viewModelFactory: ViewModelProvider.Factory
+    @Inject lateinit var analyticsManager: com.charles.messenger.manager.AnalyticsManager
 
     private lateinit var toolbar: Toolbar
     private lateinit var background: View
@@ -79,7 +80,12 @@ class QkReplyActivity : QkThemedActivity(), QkReplyView {
     override val selectSuggestionIntent: Subject<String> = PublishSubject.create()
 
     private val suggestionsAdapter by lazy {
-        SuggestionChipsAdapter { suggestion ->
+        SuggestionChipsAdapter(
+            onChipReported = { _, reason ->
+                // Only the reason is sent, never message or suggestion text
+                analyticsManager.track("AI Suggestion Reported", "reason" to reason)
+            }
+        ) { suggestion ->
             selectSuggestionIntent.onNext(suggestion)
         }
     }
@@ -131,7 +137,6 @@ class QkReplyActivity : QkThemedActivity(), QkReplyView {
         }
 
         // Preload interstitial ad
-        interstitialAdManager.loadAd(this)
 
         toolbar.clipToOutline = true
 
@@ -204,8 +209,6 @@ class QkReplyActivity : QkThemedActivity(), QkReplyView {
     }
 
     override fun onDestroy() {
-        // Show interstitial ad when closing quick reply
-        interstitialAdManager.maybeShowAd(this)
         super.onDestroy()
     }
 

@@ -28,6 +28,7 @@ import com.charles.messenger.common.util.Colors
 import com.charles.messenger.common.util.extensions.getColorCompat
 
 class SuggestionChipsAdapter(
+    private val onChipReported: ((suggestion: String, reason: String) -> Unit)? = null,
     private val onChipClicked: (String) -> Unit
 ) : RecyclerView.Adapter<SuggestionChipsAdapter.ChipViewHolder>() {
 
@@ -55,6 +56,24 @@ class SuggestionChipsAdapter(
 
     override fun getItemCount(): Int = suggestions.size
 
+    private fun ChipViewHolder.showReportDialog(suggestion: String) {
+        val context = itemView.context
+        val reasons = context.resources.getStringArray(R.array.ai_report_reasons)
+        android.app.AlertDialog.Builder(context)
+            .setTitle(R.string.ai_report_title)
+            .setItems(reasons) { _, which ->
+                onChipReported?.invoke(suggestion, REPORT_REASON_KEYS.getOrElse(which) { "other" })
+                suggestions = suggestions.filter { it != suggestion }
+                android.widget.Toast.makeText(context, R.string.ai_report_thanks, android.widget.Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    companion object {
+        private val REPORT_REASON_KEYS = listOf("offensive", "sexual", "harmful", "inaccurate", "other")
+    }
+
     inner class ChipViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val chip: Button = itemView.findViewById(R.id.suggestionChip)
 
@@ -78,6 +97,11 @@ class SuggestionChipsAdapter(
             
             chip.setOnClickListener {
                 onChipClicked(suggestion)
+            }
+            // Long-press an AI suggestion to report it (AI-generated content policy)
+            chip.setOnLongClickListener {
+                showReportDialog(suggestion)
+                true
             }
         }
     }

@@ -157,8 +157,11 @@ class MainActivity : QkThemedActivity(), MainView {
         viewModel.bindView(this)
         onNewIntentIntent.onNext(intent)
 
-        // Preload interstitial ad
-        interstitialAdManager.loadAd(this)
+        // Ask for ad consent where required; ads load only once it allows them
+        com.charles.messenger.common.util.AdConsent.gather(this) {
+            if (shouldShowNativeAds) loadNativeAd(force = true)
+        }
+
         billingManager.upgradeStatus
             .distinctUntilChanged()
             .autoDisposable(scope())
@@ -410,9 +413,6 @@ class MainActivity : QkThemedActivity(), MainView {
     override fun onPause() {
         super.onPause()
         activityResumedIntent.onNext(false)
-
-        // Show interstitial ad when leaving the main screen
-        interstitialAdManager.maybeShowAd(this)
     }
 
     override fun onDestroy() {

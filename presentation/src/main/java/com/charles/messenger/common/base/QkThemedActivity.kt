@@ -130,8 +130,10 @@ abstract class QkThemedActivity : QkActivity() {
         setTheme(getActivityThemeRes(prefs.black.get()))
         super.onCreate(savedInstanceState)
 
-        // Initialize AdMob
-        MobileAds.initialize(this) {}
+        // Initialize AdMob only once the user's ad consent allows it
+        if (com.charles.messenger.common.util.AdConsent.canRequestAds(this)) {
+            MobileAds.initialize(this) {}
+        }
 
         // When certain preferences change, we need to recreate the activity
         val triggers = listOf(prefs.nightMode, prefs.night, prefs.black, prefs.textSize, prefs.systemFont)
@@ -196,6 +198,10 @@ abstract class QkThemedActivity : QkActivity() {
                                 hypothesisId = "H8"
                             )
                             // #endregion
+                            if (!com.charles.messenger.common.util.AdConsent.canRequestAds(this@QkThemedActivity)) {
+                                ad.visibility = View.GONE
+                                return@subscribe
+                            }
                             val adRequest = AdRequest.Builder().build()
                             ad.loadAd(adRequest)
                             timber.log.Timber.d("Banner ad loading with unit ID: ${ad.adUnitId}")

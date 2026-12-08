@@ -92,7 +92,17 @@ class WebSyncSettingsController : QkController<WebSyncSettingsView, WebSyncSetti
         // Handle clicks on enabled switch
         webSyncEnabled.clicks().subscribe {
             val switch = webSyncEnabled.widget?.findViewById<QkSwitch>(R.id.checkbox)
-            switch?.isChecked = !(switch?.isChecked ?: false)
+            if (switch?.isChecked == true) {
+                switch.isChecked = false
+            } else {
+                // Prominent disclosure and consent before any message data leaves the phone
+                AlertDialog.Builder(activity)
+                    .setTitle(R.string.web_sync_disclosure_title)
+                    .setMessage(R.string.web_sync_disclosure_message)
+                    .setPositiveButton(R.string.disclosure_agree) { _, _ -> switch?.isChecked = true }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
         }
     }
 

@@ -13,9 +13,12 @@ import java.io.PrintWriter
 
 object DebugLogger {
     private var logFile: File? = null
+    private var enabled = false
     private const val LOG_FILE_NAME = "debug.log"
     
     fun init(context: Context) {
+        enabled = (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        if (!enabled) return
         try {
             val externalDir = context.getExternalFilesDir(null)
             logFile = File(externalDir, LOG_FILE_NAME)
@@ -33,6 +36,7 @@ object DebugLogger {
         runId: String = "run1",
         hypothesisId: String? = null
     ) {
+        if (!enabled) return
         try {
             val logEntry = JSONObject().apply {
                 put("id", "log_${System.currentTimeMillis()}_${hashCode()}")

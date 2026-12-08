@@ -1,52 +1,48 @@
 # TextPilot - Play Store Listing
 
-## App Description
+Updated December 8, 2026. Paste the short and full description into Play Console as written.
+Each block of the full description must stay under 4,000 characters in total.
 
-TextPilot is a next-generation SMS & MMS messaging app for Android that blends powerful messaging essentials with AI-assisted replies, web browser access, and advanced customization. Whether you're sending texts, photos, or group messages, TextPilot brings speed, intelligence, and flexibility to your everyday conversations.
+## Short description (80 characters max)
 
-TextPilot is based on the open-source QKSMS project, enhanced with optional AI Smart Reply features and Web Sync capabilities that let you leverage your own self-hosted infrastructure for intelligent replies and web-based messaging.
+Fast, private SMS and MMS app with optional AI reply suggestions you control.
 
-## 🌟 Key Features
+## Full description
 
-### 💬 SMS & MMS Essentials
-Send and receive text, pictures, videos, and group conversations with full message threading.
+TextPilot is an SMS and MMS messaging app for Android, based on the open source QKSMS project. Send and receive texts, pictures, videos and group messages, with optional AI help writing replies.
 
-### 🤖 AI Smart Replies & Auto-Reply
-Get AI-generated reply suggestions while typing, and enable automatic responses when you're busy — powered by your own local Ollama server (your messages stay on your network).
+SMS AND MMS
+• Text, picture, video and group conversations with full threading
+• Quick reply from the notification shade
+• Dual-SIM support and fast message search
+• Scheduled messages, pinned and archived chats, swipe actions
+• Block unwanted senders
+• Themes, colours, light and dark modes
 
-### 🌐 Web Sync (In Development)
-Access your messages from any web browser by self-hosting the TextPilot web interface. View, send, and manage messages from your computer while keeping all data on your own server. Perfect for users who want desktop access without cloud services.
+OPTIONAL AI REPLY SUGGESTIONS
+• Get reply suggestions in a conversation when you ask for them
+• Choose an on-device AI model (downloaded once, then works on your phone), or your own Ollama server
+• Optional auto-reply for when you're busy. It is off by default, asks for your agreement first, adds an "AI" signature to every reply, and never replies to group chats or short codes
+• Long-press any AI suggestion to report it
+• AI can make mistakes. Check suggestions before you send them
 
-**Setup:** Clone the repository from https://github.com/chartmann1590/textpilot, run npm install, configure your .env file, and start the server. Full Docker deployment instructions available on GitHub.
+OPTIONAL WEB SYNC FOR SELF-HOSTERS
+• Read and send your texts from a browser using a TextPilot web server that you run yourself
+• Off by default. When you turn it on, the app explains what it uploads to your server and asks for your agreement
 
-### 🎨 Custom Themes & UI
-Choose from a range of colors and themes, light/dark modes, and personalize TextPilot to match your style.
+ADS AND THE UPGRADE
+• The free version shows ads from Google AdMob
+• Messenger+ (one-time in-app purchase) removes ads and unlocks extra features
 
-### 🔔 Intelligent Notifications & Quick Reply
-Reply right from your notification shade without leaving your current app.
+PRIVACY
+• Your messages and contacts stay on your phone unless you turn on Web Sync or an Ollama server, and then they only go to the server you enter
+• The app uses Google AdMob for ads and Google Firebase for analytics and crash reports. They never receive your messages or contacts
+• Full privacy policy: https://chartmann1590.github.io/textpilot/privacy-policy.html
 
-### 📱 Dual-SIM Support & Message Search
-Handles multiple SIM cards seamlessly and helps you find old messages instantly.
+TextPilot needs to be your default SMS app to send and receive messages.
 
-### 🚫 Block & Filter Messages
-Block unwanted senders and manage conversations with powerful blocking controls.
-
-### ⚙️ Advanced Tools
-Pin important chats, archive conversations, customize swipe actions, and more.
-
-## 🔒 Privacy First
-
-AI features run locally through your own Ollama server, and Web Sync requires self-hosting — your messages are never sent to external services or cloud platforms.
-
-## 🚀 Get Started
-
-Install TextPilot and set it as your default SMS app. You'll get a modern messaging experience with intelligent replies, optional web access, intuitive design, and robust messaging tools — all powered by open source.
-
-## 📖 Learn More
-
-Visit https://github.com/chartmann1590/textpilot for setup guides, documentation, and contribution opportunities.
-
----
-
-**Version:** 3.10.2 (2229)
-**Last Updated:** December 30, 2024
+## Notes for Play Console
+- Category: Communication. Contains ads: Yes. In-app purchases: Yes.
+- SMS and Call Log permissions declaration: default SMS handler.
+- Foreground service declaration: dataSync, for restoring a message backup the user starts (demo video in docs/).
+- AI-generated content: yes (reply suggestions); in-app reporting by long-press.

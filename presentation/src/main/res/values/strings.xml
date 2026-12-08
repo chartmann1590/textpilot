@@ -428,6 +428,10 @@
     <string name="about_developer" translatable="false">Charles Hartmann</string>
     <string name="about_source" translatable="false">https://github.com/chartmann1590/textpilot</string>
     <string name="about_changelog" translatable="false">https://github.com/chartmann1590/textpilot/releases</string>
+    <string name="about_privacy_title">Privacy policy</string>
+    <string name="about_privacy_summary">What the app collects and shares</string>
+    <string name="about_ad_privacy_title">Ad privacy choices</string>
+    <string name="about_ad_privacy_summary">Change your consent for personalised ads</string>
     <string name="about_contact" translatable="false">tickets@portfolio-8ul8id.p.tawk.email</string>
     <string name="about_license" translatable="false">GNU General Public License v3.0</string>
     <string name="about_copyright" translatable="false">© 2021</string>
@@ -609,6 +613,20 @@
     <string name="settings_web_sync_title">Web Sync</string>
     <string name="settings_web_sync_summary">Access messages from web browser</string>
     <string name="web_sync_title">Web Sync</string>
+    <string name="web_sync_disclosure_title">Before you turn on Web Sync</string>
+    <string name="web_sync_disclosure_message">Web Sync uploads your text and picture messages, their attachments, your contacts\' names and numbers, and a device identifier to the Web Sync server address you enter. It also lets that server send text messages from this phone on your behalf.\n\nOnly use a server you run or trust. The data goes nowhere else, and you can turn Web Sync off at any time.</string>
+    <string name="ai_auto_reply_disclosure_title">Turn on AI auto-reply?</string>
+    <string name="ai_auto_reply_disclosure_message">TextPilot will use AI to write and send a reply, as you, to every new one-to-one text from a phone number. To write the reply, your recent messages in that conversation are sent to the AI you chose: the on-device model stays on this phone, while an Ollama server receives the messages over the network.\n\nAI replies can be wrong. Each reply ends with your AI signature so people know it came from AI. Short codes and group chats are never auto-replied to.</string>
+    <string name="disclosure_agree">I agree</string>
+    <string name="ai_report_title">Report this AI suggestion</string>
+    <string name="ai_report_thanks">Thanks. The suggestion was removed and reported.</string>
+    <string-array name="ai_report_reasons">
+        <item>Offensive or hateful</item>
+        <item>Sexual</item>
+        <item>Harmful or dangerous</item>
+        <item>Wrong or misleading</item>
+        <item>Something else</item>
+    </string-array>
     <string name="web_sync_enable">Enable Web Sync</string>
     <string name="web_sync_enable_summary">Access messages from web browser</string>
     <string name="web_sync_server_config">Server Configuration</string>
