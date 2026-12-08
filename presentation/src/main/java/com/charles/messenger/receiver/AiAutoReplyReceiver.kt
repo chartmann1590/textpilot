@@ -120,7 +120,7 @@ class AiAutoReplyReceiver : BroadcastReceiver() {
                 if (conversation.recipients.size != 1) {
                     return@flatMap Single.error<Unit>(Exception("Group conversation, not auto-replying"))
                 }
-                val recipient = conversation.recipients.first()
+                val recipient = conversation.recipients.first() ?: return@flatMap Single.error<Unit>(Exception("No recipient found"))
                 val recipientAddress = recipient.address
                 val digits = recipientAddress.filter { it.isDigit() }
                 if (recipientAddress.any { it.isLetter() } || digits.length < 10) {
