@@ -295,7 +295,8 @@ class MainActivity : QkThemedActivity(), MainView {
         // Show banner when not upgraded OR in trial mode
         drawerBinding.plusBanner.isVisible = !state.upgraded || state.trialState == com.charles.messenger.manager.BillingManager.TrialState.ACTIVE
         // Show rewards only when not upgraded and not in trial
-        drawerBinding.rewards.isVisible = !state.upgraded && state.trialState != com.charles.messenger.manager.BillingManager.TrialState.ACTIVE
+        // Rewards traded ad views for time without full-screen ads, which the app no longer shows.
+        drawerBinding.rewards.isVisible = false
 
         // Update banner text based on trial state
         when (state.trialState) {
