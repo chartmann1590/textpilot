@@ -48,7 +48,7 @@ android {
         }
 
         applicationId "com.charles.messenger.v2"
-        minSdk 21
+        minSdk 24
         targetSdk 36
         versionCode resolvedVersionCode
         versionName resolvedVersionName
