@@ -12,6 +12,14 @@ on:
         required: false
         default: ''
         type: string
+      release_status:
+        description: 'completed sends the release to review now; draft uploads it and waits in Play Console'
+        required: false
+        type: choice
+        default: draft
+        options:
+          - draft
+          - completed
 
 permissions:
   contents: write
@@ -163,7 +171,7 @@ jobs:
           packageName: com.charles.messenger.v2
           releaseFiles: ${{ steps.aab.outputs.path }}
           track: production
-          status: completed
+          status: ${{ inputs.release_status }}
+          changesNotSentForReview: ${{ inputs.release_status == 'draft' }}
           whatsNewDirectory: distribution/whatsnew
           mappingFile: presentation/build/outputs/mapping/withAnalyticsRelease/mapping.txt
-          changesNotSentForReview: false
