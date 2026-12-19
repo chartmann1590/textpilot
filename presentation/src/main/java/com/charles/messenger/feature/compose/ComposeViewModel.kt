@@ -164,9 +164,27 @@ class ComposeViewModel @Inject constructor(
                 .map { conversation ->
                     // Detach from Realm so downstream property access can't throw
                     // IllegalStateException if the managed object is deleted concurrently.
-                    io.realm.Realm.getDefaultInstance().use { realm -> realm.copyFromRealm(conversation) }
+                    // The object can still be deleted or invalidated between the isValid
+                    // guard above and this copy (e.g. by deleteConversations running on
+                    // another thread), which makes copyFromRealm() throw
+                    // IllegalArgumentException("Only valid managed objects can be copied from
+                    // Realm."). Re-check validity right before the copy and surface the
+                    // error through state instead of crashing.
+                    if (!conversation.isValid) {
+                        newState { copy(hasError = true) }
+                        return@map null
+                    }
+
+                    tryOrNull {
+                        io.realm.Realm.getDefaultInstance().use { realm -> realm.copyFromRealm(conversation) }
+                    } ?: run {
+                        // The copy failed, so the object was deleted or invalidated between
+                        // the guard and the copy. Shut down the screen instead of crashing.
+                        newState { copy(hasError = true) }
+                        null
+                    }
                 }
-                .subscribe(conversation::onNext)
+                .subscribe { detached -> detached?.let(conversation::onNext) }
 
         if (addresses.isNotEmpty()) {
             selectedChips.onNext(addresses.map { address -> Recipient(address = address) })
