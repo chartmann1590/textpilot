@@ -161,30 +161,27 @@ class ComposeViewModel @Inject constructor(
                     }
                 }
                 .filter { conversation -> conversation.isValid }
-                .map { conversation ->
+                .mapNotNull { conversation ->
                     // Detach from Realm so downstream property access can't throw
                     // IllegalStateException if the managed object is deleted concurrently.
                     // The object can still be deleted or invalidated between the isValid
                     // guard above and this copy (e.g. by deleteConversations running on
                     // another thread), which makes copyFromRealm() throw
                     // IllegalArgumentException("Only valid managed objects can be copied from
-                    // Realm."). Re-check validity right before the copy and surface the
-                    // error through state instead of crashing.
-                    if (!conversation.isValid) {
-                        newState { copy(hasError = true) }
-                        return@map null
-                    }
-
+                    // Realm."). Use mapNotNull so failed copies are dropped before reaching
+                    // downstream observers instead of emitting null, which would cause a
+                    // NullPointerException in RxJava 2's map operator.
                     tryOrNull {
                         io.realm.Realm.getDefaultInstance().use { realm -> realm.copyFromRealm(conversation) }
                     } ?: run {
                         // The copy failed, so the object was deleted or invalidated between
-                        // the guard and the copy. Shut down the screen instead of crashing.
+                        // the guard and the copy. Surface the error through state so the
+                        // activity can shut down gracefully.
                         newState { copy(hasError = true) }
                         null
                     }
                 }
-                .subscribe { detached -> detached?.let(conversation::onNext) }
+                .subscribe(conversation::onNext)
 
         if (addresses.isNotEmpty()) {
             selectedChips.onNext(addresses.map { address -> Recipient(address = address) })
