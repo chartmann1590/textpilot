@@ -58,12 +58,16 @@ public class DownloadManager {
         mMap.put(location, receiver);
 
         // Use unique action in order to avoid cancellation of notifying download result.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            context.getApplicationContext().registerReceiver(receiver,
-                    new IntentFilter(receiver.mAction), Context.RECEIVER_NOT_EXPORTED);
-        } else {
-            context.getApplicationContext().registerReceiver(receiver,
-                    new IntentFilter(receiver.mAction));
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.getApplicationContext().registerReceiver(receiver,
+                        new IntentFilter(receiver.mAction), Context.RECEIVER_NOT_EXPORTED);
+            } else {
+                context.getApplicationContext().registerReceiver(receiver,
+                        new IntentFilter(receiver.mAction));
+            }
+        } catch (SecurityException e) {
+            Timber.e(e, "Failed to register MMS download receiver");
         }
 
         Timber.v("receiving with system method");

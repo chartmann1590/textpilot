@@ -86,8 +86,8 @@ public class MmsConfigManager {
                 } else {
                     context.registerReceiver(mReceiver, intentFilterLoaded);
                 }
-            } catch (Exception e) {
-
+            } catch (SecurityException e) {
+                Timber.e(e, "Failed to register telephony config receiver");
             }
 
             load(context);

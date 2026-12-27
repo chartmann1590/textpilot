@@ -125,13 +125,17 @@ public class RateController {
         }
         sMutexLock = true;
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            mContext.registerReceiver(mBroadcastReceiver,
-                    new IntentFilter(RATE_LIMIT_CONFIRMED_ACTION),
-                    Context.RECEIVER_NOT_EXPORTED);
-        } else {
-            mContext.registerReceiver(mBroadcastReceiver,
-                    new IntentFilter(RATE_LIMIT_CONFIRMED_ACTION));
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                mContext.registerReceiver(mBroadcastReceiver,
+                        new IntentFilter(RATE_LIMIT_CONFIRMED_ACTION),
+                        Context.RECEIVER_NOT_EXPORTED);
+            } else {
+                mContext.registerReceiver(mBroadcastReceiver,
+                        new IntentFilter(RATE_LIMIT_CONFIRMED_ACTION));
+            }
+        } catch (SecurityException e) {
+            Timber.e(e, "Failed to register rate limit receiver");
         }
 
         mAnswer = NO_ANSWER;
