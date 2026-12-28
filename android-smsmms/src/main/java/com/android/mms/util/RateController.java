@@ -125,6 +125,7 @@ public class RateController {
         }
         sMutexLock = true;
 
+        boolean receiverRegistered = false;
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 mContext.registerReceiver(mBroadcastReceiver,
@@ -134,6 +135,7 @@ public class RateController {
                 mContext.registerReceiver(mBroadcastReceiver,
                         new IntentFilter(RATE_LIMIT_CONFIRMED_ACTION));
             }
+            receiverRegistered = true;
         } catch (SecurityException e) {
             Timber.e(e, "Failed to register rate limit receiver");
         }
@@ -147,7 +149,9 @@ public class RateController {
             mContext.startActivity(intent);
             return waitForAnswer() == ANSWER_YES;
         } finally {
-            mContext.unregisterReceiver(mBroadcastReceiver);
+            if (receiverRegistered) {
+                mContext.unregisterReceiver(mBroadcastReceiver);
+            }
             sMutexLock = false;
             notifyAll();
         }
